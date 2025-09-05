@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌲 Forest Cover Type Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0fdef9, #13d123);
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(33, 25, 25, 0.15);
+            width: 400px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #1881cd;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+            text-align: left;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #c1dc48;
+            border-radius: 8px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input[type="number"]:focus, select:focus {
+            border: 1px solid #2e7d32;
+        }
+        input[type="submit"] {
+            background: #43a047;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        input[type="submit"]:hover {
+            background: #2e7d32;
+        }
+        .result-card {
+            margin-top: 20px;
+            padding: 15px;
+            background: #cfdf45;
+            border-left: 5px solid #bce02e;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🌲 Forest Cover Type Predictor</h2>
+        <form method="post" action="/predict">
+            <label for="elevation">Elevation (m):</label>
+            <input type="number" name="Elevation" id="elevation" required placeholder="e.g. 3000">
+
+            <label for="aspect">Aspect (0–360°):</label>
+            <input type="number" name="Aspect" id="aspect" required placeholder="e.g. 45">
+
+            <label for="slope">Slope (degrees):</label>
+            <input type="number" name="Slope" id="slope" required placeholder="e.g. 10">
+
+            <label for="hdist_hydro">Horizontal Distance to Hydrology (m):</label>
+            <input type="number" name="Horizontal_Distance_To_Hydrology" id="hdist_hydro" required placeholder="e.g. 120">
+
+            <label for="vdist_hydro">Vertical Distance to Hydrology (m):</label>
+            <input type="number" name="Vertical_Distance_To_Hydrology" id="vdist_hydro" required placeholder="e.g. 50">
+
+            <label for="hdist_road">Horizontal Distance to Roadways (m):</label>
+            <input type="number" name="Horizontal_Distance_To_Roadways" id="hdist_road" required placeholder="e.g. 500">
+
+            <label for="hillshade9">Hillshade at 9am:</label>
+            <input type="number" name="Hillshade_9am" id="hillshade9" required placeholder="e.g. 220">
+
+            <label for="hillshade_noon">Hillshade at Noon:</label>
+            <input type="number" name="Hillshade_Noon" id="hillshade_noon" required placeholder="e.g. 230">
+
+            <label for="hillshade3">Hillshade at 3pm:</label>
+            <input type="number" name="Hillshade_3pm" id="hillshade3" required placeholder="e.g. 180">
+
+            <label for="hdist_fire">Horizontal Distance to Fire Points (m):</label>
+            <input type="number" name="Horizontal_Distance_To_Fire_Points" id="hdist_fire" required placeholder="e.g. 600">
+
+            <input type="submit" value="Predict Forest Cover">
+        </form>
+
+        {% if result %}
+            <div class="result-card">
+                {{ result }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
